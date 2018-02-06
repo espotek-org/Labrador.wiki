@@ -4,5 +4,4 @@
 
 You can connect your Labrador board as shown above.  Power supply pins should go in the side rails to prevent any shorts.
 
-Of course, if you don’t have a breadboard handy, the board can also be used without one.  But where’s the fun in that?
-
+Of course, if you don’t have a breadboard handy, the board can also be used without one.  Who said that this little puppy couldn't do everything?
