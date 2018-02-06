@@ -1,4 +1,6 @@
-There are a few important things to keep in mind when using your Labrador board:
+## A Few Important Notes
+
+There are some things to keep in mind when using your Labrador board:
 
 * Labrador is a *collection of independent tools* that happen to share a single USB connection and software interface.  Apart from small amounts of unintended crosstalk, **there are no internal connections between Labrador’s different instruments**!
 
