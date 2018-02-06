@@ -31,9 +31,9 @@ Bootloader mode is accessed by shorting Pin 4 from the digital out to GND **befo
 There is a tool to do so in the later versions of the software ("Update 2" and onwards).
 Just go to help->firmware recovery in the software interface.
 
-# A note on Buffers
+# A Note on Buffers
 
-Due to RAM and USB bandwidth limitations, each board has only two buffer resources available.  Each device requires a certain amount of these buffer resources to function.  
+Due to on-board RAM and USB bandwidth limitations, each board has only two buffer resources available.  Each device requires a certain amount of these buffer resources to function.  
 
 <table>
   <tr>
