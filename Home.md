@@ -1,6 +1,9 @@
 This wiki is a work in progress.
+
 I just basically copied a Google Doc and haven't even formatted it properly yet.
+
 Bear with me.
+
 ~Chris
 
 # Licence
