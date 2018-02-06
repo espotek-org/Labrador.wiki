@@ -19,8 +19,9 @@ The simplest circuit I can think of is the voltage divider:
 ![image_2](https://user-images.githubusercontent.com/22040436/35839083-996f4cfa-0b42-11e8-9bc0-aa796d82fdb0.png)
 
 It transforms the input voltage Vin to the output voltage Vout according to the equation:
+![capture](https://user-images.githubusercontent.com/22040436/35840159-8a1ea4ac-0b48-11e8-809a-9c9b2e7e9d2c.PNG)
 
-For example, if you used a 1k resistor for R1 and a 10k resistor for R2, the voltage at Vout would be equal to 10/11ths of the voltage at Vin.
+For example, if you used a 1k resistor for R1 and a 10k resistor for R2, the voltage at Vout would be equal to 10/11 of the voltage at Vin.
 
 I tested this theory in real life by building the voltage divider and connecting it to Labrador!
 
