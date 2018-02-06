@@ -1,5 +1,3 @@
-# Troubleshooting
-
 ### The software interface is greyed out and says "Device Not Detected" (Windows).
 
 First, try the steps outlined here:
