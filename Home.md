@@ -33,11 +33,11 @@ Just go to help->firmware recovery in the software interface.
 
 # A Note on Buffers
 
-Due to on-board RAM and USB bandwidth limitations, each board has only two buffer resources available.  Each device requires a certain amount of these buffer resources to function.  
+Labrador uses on-board buffers to store data for transmission to and from the host computer.  Unfortunately, due to on-board RAM and USB bandwidth limitations, each board has only two buffer resources available.  Below is a table showing how many buffer resources each of Labrador's tools uses.  
 
 <table>
   <tr>
-    <td>Device</td>
+    <td>Tool</td>
     <td>Buffers needed</td>
   </tr>
   <tr>
@@ -53,7 +53,7 @@ Due to on-board RAM and USB bandwidth limitations, each board has only two buffe
     <td>1</td>
   </tr>
   <tr>
-    <td>Multimeter++</td>
+    <td>Multimeter</td>
     <td>2</td>
   </tr>
   <tr>
@@ -63,9 +63,9 @@ Due to on-board RAM and USB bandwidth limitations, each board has only two buffe
 </table>
 
 
-This limits which devices can be turned on at any one point in time.  For example, the Multimeter and Oscilloscope cannot be turned on at the same time since this would require 3 buffers.  One would need to be switched off.
+This limits what can be turned on simultaneously.  For example, the Multimeter and Oscilloscope cannot be turned on at the same time since this would require 3 buffer resources.  One would need to be switched off.
 
-The number of remaining buffers is displayed graphically in the bottom right hand corner of the screen.  To free up buffer resources, devices can be switched off by unticking the box next to their name.
+The number of remaining buffer resources is displayed graphically in the bottom right hand corner of the screen.  To free up buffer resources, devices can be switched off by unticking the box next to their name.
 
 ![image_5](https://user-images.githubusercontent.com/22040436/35839094-a254c2c8-0b42-11e8-96ea-0c31c1dfaa6b.png)
 
