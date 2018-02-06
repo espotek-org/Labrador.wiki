@@ -1,10 +1,4 @@
-Labrador Documentation 
-
-(Work in Progress)
-
-Chris Esposito <[admin@espotek.com](mailto:admin@espotek.com)>
-
-[[TOC]]
+This wiki is a work in progress.
 
 # Licence
 
