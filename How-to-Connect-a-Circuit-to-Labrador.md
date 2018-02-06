@@ -1,6 +1,6 @@
 There are a few important things to keep in mind when using your Labrador board:
 
-* Labrador is a *collection of independent tools *that happen to share a single connection and  software interface.  Apart from small amounts of unintended crosstalk, there are no internal connections between Labrador’s different instruments!
+* Labrador is a *collection of independent tools* that happen to share a single connection and  software interface.  Apart from small amounts of unintended crosstalk, there are no internal connections between Labrador’s different instruments!
 
 * All voltages are GND-referenced, with the exception of the multimeter which measures CH1 referenced against CH2.  If your oscilloscope measures 5V, it means that the voltage at the node your oscilloscope pin is connected to is 5V higher than the Labrador’s GND pin (NOTE:  In Electrical Engineering there is no such thing as an "absolute voltage" at all; only how much higher or lower the voltage at one particular node is compared to another.  A 1.5V battery doesn’t “have” 1.5V; it just means that the positive terminal is 1.5V higher than the negative terminal.).  Make sure you connect the GND point of your circuit under test to Labrador’s GND pin!
 
