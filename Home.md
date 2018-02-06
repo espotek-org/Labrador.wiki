@@ -31,15 +31,7 @@ Bootloader mode is accessed by shorting Pin 4 from the digital out to GND **befo
 There is a tool to do so in the later versions of the software ("Update 2" and onwards).
 Just go to help->firmware recovery in the software interface.
 
-# Using the Interface
-
-Video here:
-
-[https://player.vimeo.com/video/180909597](https://player.vimeo.com/video/180909597)
-
-It’s for an old version of the software.  I need to make a new one.
-
-## Buffers
+# A note on Buffers
 
 Due to RAM and USB bandwidth limitations, each board has only two buffer resources available.  Each device requires a certain amount of these buffer resources to function.  
 
@@ -76,6 +68,16 @@ This limits which devices can be turned on at any one point in time.  For exampl
 The number of remaining buffers is displayed graphically in the bottom right hand corner of the screen.  To free up buffer resources, devices can be switched off by unticking the box next to their name.
 
 ![image_5](https://user-images.githubusercontent.com/22040436/35839094-a254c2c8-0b42-11e8-96ea-0c31c1dfaa6b.png)
+
+
+# Using the Interface
+
+Video here:
+
+[https://player.vimeo.com/video/180909597](https://player.vimeo.com/video/180909597)
+
+It’s for an old version of the software.  I need to make a new one.
+
 
 ## Oscilloscope
 
