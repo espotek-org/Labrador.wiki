@@ -1,5 +1,5 @@
 ![image_0](https://user-images.githubusercontent.com/22040436/35839078-934d9908-0b42-11e8-9802-07f099bd243a.png)
-
+![](file:///home/esposch/Git/Labrador/pinout.png)
 Yeah, it’s not very neat.  Sorry.
 I've got a nicer diagram sitting on my desktop, and have had it for months.  Just need to upload it...
 
