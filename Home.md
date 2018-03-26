@@ -115,7 +115,7 @@ Hardware-wise, the multimeter is just an alternative configuration of the oscill
 
 **To measure voltage: **set the mode to "V" and connect the load in parallel to Oscilloscope CH1 DC and Oscilloscope CH2 DC.
 
-**To measure current:** set the mode to "I" and connect the load in series to Oscilloscope CH1 DC and Oscilloscope CH2 DC.  Add a reference resistor across one of the duplicate DC pins of the two oscilloscope channels that:
+**To measure current:** set the mode to "I" and connect the load in series to Oscilloscope CH1 DC and Oscilloscope CH2 DC.  Add a reference resistor across Oscilloscope CH1 DC (Duplicate) and Oscilloscope CH2 DC (Duplicate) that:
 
 * Is at most 10% of the load resistance.
 
@@ -125,7 +125,7 @@ Then type in the reference resistance used into the box.
 
 As an example, if you are measuring the current through a circuit that you suspect draws 50mA from a 3.3V source, you can guesstimate its load resistance to be 66Ω (as per V=IR).  10% of this is 6.6Ω.  To drop 50mV, you’ll need to use at least a 1Ω resistor.  So the reference resistor you’ll need for this circuit should be in the range of 1Ω-6.6Ω Ohms.  A 2.8Ω or 3.3Ω resistor will be ideal in this case.
 
-**To measure resistance/capacitance: **connect your load to one of the duplicate DC pins of oscilloscope CH1 and CH2.  Connect Oscilloscope CH1 DC to Signal Gen CH1.  Connect your reference resistor between Oscilloscope CH2 DC and GND.
+**To measure resistance/capacitance: **connect your load to Oscilloscope CH1 DC (Duplicate) and Oscilloscope CH2 DC (Duplicate).  Connect Oscilloscope CH1 DC to Signal Gen CH1.  Connect your reference resistor between Oscilloscope CH2 DC and GND.
 
 For resistance, you’ll want to aim for a reference resistor as close to the load resistance as possible.  To be more accurate, you may want to take multiple measurements.
 
