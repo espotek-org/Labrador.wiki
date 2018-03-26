@@ -26,7 +26,7 @@ Each version of the software interface is compatible with a specific version ver
 
 In case this goes wrong, you can enter bootloader mode and flash manually.
 
-Bootloader mode is accessed by shorting Pin 4 from the digital out to GND **before connecting your board**.  While in bootloader mode, you can update the board’s firmware and recover from potentially bad firmware updates.  
+Bootloader mode is accessed by shorting Pin 1 from the digital out to GND **before connecting your board**.  While in bootloader mode, you can update the board’s firmware and recover from potentially bad firmware updates.  
 
 There is a tool to do so in the later versions of the software ("Update 2" and onwards).
 Just go to help->firmware recovery in the software interface.
