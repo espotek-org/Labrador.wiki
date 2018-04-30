@@ -6,7 +6,7 @@ This wiki is licensed under the Creative Commons 4.0 BY-SA licence.  You are fre
 
 # Introduction
 
-Welcome to the initial documentation for the EspoTek Labrador!
+Welcome to the documentation for the EspoTek Labrador!
 
 You're probably aware of what Labrador is by now, but just in case...  It's a neat little board that connects to your computer, Raspberry Pi or Android smartphone and turns it into an all-in-one electronics lab bench, complete with oscilloscope, signal generator and all.
 
