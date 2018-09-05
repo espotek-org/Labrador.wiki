@@ -1,4 +1,4 @@
-### The software interface is greyed out and says "Device Not Detected" (Windows).
+### The software interface is greyed out and says "Device Not Detected" (Windows)
 
 First, try the steps outlined here:
 
@@ -48,7 +48,7 @@ Your Labrador board should start working.
 
 * Remove all wires from your Labrador board. And unplug and re-plug it in, twice if necessary.  This will get it out of bootloader mode.
 
-### USB connection issues (Other platforms).
+### USB connection issues (other platforms)
 
 On non-Windows platforms, the Labrador reserves the entire bandwidth of a USB hub in order to ensure it gets a solid connection.  Move Labrador to a different USB port that does not share bandwidth with devices that stream constantly (in proper terminology: isochronous/interrupt devices).  This includes things like keyboards, mice and speakers.
 
@@ -78,4 +78,4 @@ If you’re having any other issues with your board, I’m happy to help.
 
 The best thing to do is to post an [issue on the GitHub page](https://github.com/EspoTek/Labrador/issues), that way any solutions will be posted publicly.
 
-The second best thing to do is to send me an email.  I can be found at [admin@espotek.com](mailto:admin@espotek.com).
+The second best thing to do is to send me an email.  I can be found at [admin@espotek.com](mailto:admin@espotek.com)
