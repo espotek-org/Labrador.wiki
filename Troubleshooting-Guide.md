@@ -20,7 +20,7 @@ Some suggestions:
 
 * Plug your other devices into your USB2.0 ports, and Labrador into the USB3.0 or eSata ports (or vice versa).
 
-* Devices that stream constantly are the most likely to compete with Labrador for bandwidth.  If you are forced to share a port with Labrador, share it with something like a USB flash drive or card reader that does not stream constantly.
+* Devices that stream constantly (webcams being the most common culprit) are the most likely to compete with Labrador for bandwidth.  If you are forced to share a port with Labrador, share it with something like a USB flash drive or card reader that does not stream constantly.
 
 * If need be, disconnect unneeded USB devices.
 
