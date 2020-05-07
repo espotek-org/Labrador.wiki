@@ -12,7 +12,7 @@ You're probably aware of what Labrador is by now, but just in case...  It's a ne
 
 [The board can be purchased at the EspoTek website](http://espotek.com/labrador)
 
-[The PC/Raspberry Pi software can be downloaded from GitHub Releases](https://github.com/espotek/labrador/releases). (Note that on the Raspbeery Pi 4 you need to be running [VL805 firmware release 0138a1](https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=273027) or later for the Labrador Board to work on the USB-A ports.)
+[The PC/Raspberry Pi software can be downloaded from GitHub Releases](https://github.com/espotek/labrador/releases). (Note that on the Raspbery Pi 4 you need to be running [VL805 firmware release 0138a1](https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=273027) or later for the Labrador Board to work on the USB-A ports.)
 
 
 [The Android software can be downloaded from the Google Play store](https://play.google.com/store/apps/details?id=org.qtproject.example.Labrador&hl=en)
