@@ -8,6 +8,8 @@ sudo apt-get update
 sudo apt-get install git
 sudo apt-get install qt5-default
 sudo apt-get install libusb-1.0-0-dev 
+sudo apt-get install build-essential 
+sudo apt-get install libfftw3-dev
 cd ~
 git clone https://github.com/espotek/labrador
 cd ~/labrador/Desktop_Interface
