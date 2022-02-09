@@ -1,6 +1,6 @@
 Please note that a 32-bit Linux binary is not build automatically by the server, but the following set of commands should get you a working version of Labrador on Ubuntu and variants (Lubuntu, Xubuntu, Kubuntu etc.)
 
-If you're having any issues getting it to work, please email me at admin@espotek.com and we can work together to update the wiki.
+If you're having any issues, please email me at admin@espotek.com and we can work together to update the wiki.
 
 ```
 sudo apt-get update
