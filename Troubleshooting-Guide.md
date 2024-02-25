@@ -2,7 +2,8 @@
 In the case where the automatic firmware recovery tool fails, you can wipe and re-flash the board manually.
 
 To do this, you'll need to use the `dfu-programmer` tool via the command line.  
-(If you've never used the command line before, don't worry!  Every single step will be described here)
+(If you've never used the command line before, don't worry!  Every single step will be described here)  
+**Manual firmware recovery will only work when the board is in [Bootloader mode](https://github.com/EspoTek/Labrador/wiki#firmware-and-bootloader-mode).  It WILL NOT work in regular mode**
 
 #### Windows
 DFU Programmer comes installed with the Windows version of EspoTek Labrador by default.  
