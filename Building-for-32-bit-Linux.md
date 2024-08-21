@@ -15,7 +15,7 @@ sudo apt-get install pkg-config
 sudo apt-get install libfftw3-dev
 cd ~
 git clone https://github.com/EspoTek/Labrador
-cd ~/labrador/Desktop_Interface
+cd ~/Labrador/Desktop_Interface
 qmake
 make
 sudo make install
