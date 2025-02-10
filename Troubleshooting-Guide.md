@@ -119,5 +119,5 @@ After resetting your computer, it should work.
 
 If you’re having any other issues with your board, we are happy to help.
 
-The best thing to do is to [search first for a known issue on the GitHub](https://github.com/EspoTek-org/Labrador/issues).
-If none can be found, open a new discussion topic. That way any solutions will be posted publicly, other community member can provide assistance and in case a new issue is found, the discussion can be converted into a known issue by maintainers.
+The best thing to do is to [search first for a known issue on the project's GitHub repository](https://github.com/EspoTek-org/Labrador/issues).
+If none can be found, open a new discussion topic in GitHub repository. That way any solutions will be posted publicly, any community member can provide assistance and in case a new issue is found, the discussion can be converted into a known issue by maintainers.
