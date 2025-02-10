@@ -98,7 +98,7 @@ On non-Windows platforms, the Labrador reserves the entire bandwidth of a USB hu
 
 Some suggestions:
 
-* If you’re using a hub, connect your other devices to the hub and give Labrador its own dedicated port.
+* If you’re using a hub, connect your other devices to a hub supporting High Speed (480MB/s or higher speeds) and give Labrador its own dedicated port.
 
 * Plug your other devices into your USB2.0 ports, and Labrador into the USB3.0 or eSata ports (or vice versa).
 
