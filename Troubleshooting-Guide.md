@@ -110,9 +110,8 @@ Your Labrador board should start working.
 
 Some Mac OSX users have reported driver-related issues that prevent the Software Interface from communicating with the Labrador board.  To fix it, install [homebrew](https://brew.sh/) and then run the following two commands from the terminal:
 
-brew update
-
-brew install libusb
+``brew update``
+``brew install libusb``
 
 After resetting your computer, it should work.
 
