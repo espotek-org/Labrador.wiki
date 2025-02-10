@@ -117,8 +117,7 @@ After resetting your computer, it should work.
 
 ### All other problems.
 
-If you’re having any other issues with your board, I’m happy to help.
+If you’re having any other issues with your board, we are happy to help.
 
-The best thing to do is to post an [issue on the GitHub page](https://github.com/EspoTek/Labrador/issues), that way any solutions will be posted publicly.
-
-The second best thing to do is to send me an email.  I can be found at [admin@espotek.com](mailto:admin@espotek.com)
+The best thing to do is to [search first for a known issue on the GitHub](https://github.com/EspoTek-org/Labrador/issues).
+If none can be found, open a new discussion topic. That way any solutions will be posted publicly, other community member can provide assistance and in case a new issue is found, the discussion can be converted into a known issue by maintainers.
