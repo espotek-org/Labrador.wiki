@@ -1,5 +1,9 @@
 This wiki is a how-to guide for making frequency response calculation. It is an extension of the description communicated in the pull request (PR) and it might be of interest to first look at the [PR](https://github.com/espotek-org/Labrador/pull/272).
 
+Interface wise, it is located under the oscilloscope tab, next to _Frequency Spectrum_.
+
+![Screenshot from 2025-03-23 20-59-13](https://github.com/user-attachments/assets/459a58a7-fe22-42e3-8d2a-b4670fd2d36d)
+
 There are multiple reasons to calculate the frequency response of a circuit-under-test (CUT). These are
 - knowing the type of the system (low-pass, high-pass, band-pass, ...)
 - knowing the linear range of the system
