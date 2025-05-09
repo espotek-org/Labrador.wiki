@@ -17,7 +17,7 @@ sudo apt-get install libeigen3-dev
 cd ~
 git clone https://github.com/espotek-org/Labrador
 cd ~/Labrador/Desktop_Interface
-qmake
+QT_SELECT=qt5 qmake
 make
 sudo make install
 sudo ldconfig
