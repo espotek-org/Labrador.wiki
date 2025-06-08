@@ -39,3 +39,17 @@ wget -O /tmp/labrador_bootstrap_pi https://raw.githubusercontent.com/espotek-org
 
 This will automatically download, compile and install the latest version of the Labrador software from source. The whole process will take around 20-30 minutes, so don't forget to pack a snack!  
 After running it, a desktop entry will appear for the Labrador software (under Education), and running the `labrador` command from the terminal will launch the software interface.
+
+## Creating a Debian package
+
+Continuing the instructions from above, you will additionally need to install the `debhelper` package.  Then run `dpkg-buildpackage` from the `Desktop_Interface` directory.  If everything is successful, you will have a file named `espotek-labrador_<version>_<arch>.deb` in the parent directory (replace `<version>` and `<arch>` with appropriate values) which can be installed using `dpkg`:
+
+```
+sudo apt-get install debhelper
+cd ~/Labrador/Desktop_Interface
+DEB_BUILD_OPTIONS=nostrip dpkg-buildpackage -b -j1
+cd ..
+sudo dpkg -i espotek-labrador_<version>_<arch>.deb
+```
+
+The `DEB_BUILD_OPTIONS=nostrip` part is optional; it leaves the symbols in case you need them for debugging, and skips creating a separate debug-symbols package.  The `-j1` part is also optional; it may be needed on Raspberry Pi or other resource-limited computers to build using only a single CPU core.
