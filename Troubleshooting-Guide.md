@@ -90,10 +90,10 @@ To do this, you'll need to use the `dfu-programmer` tool via the command line.
 
 DFU Programmer comes installed with the Windows version of EspoTek Labrador by default.  
 Before you run it, all you need to do is open up the Command Prompt and type in:  
-`cd "C:\Program Files\EspoTek\EspoTek Labrador\firmware"`  
+`cd "C:\Program Files\EspoTek\Labrador\firmware"`  
 Then, run the following two commands to re-flash your device:  
 `dfu-programmer atxmega32a4u erase --force`  
-`dfu-programmer atxmega32a4u flash labrafirm_0006_01.hex`
+`dfu-programmer atxmega32a4u flash labrafirm_0007_01.hex`
 
 #### macOS
 
@@ -104,8 +104,8 @@ Then, you can install `dfu-programmer` from homebrew with the command:
 `brew install dfu-programmer`  
 
 The firmware file can be downloaded from this page here:  
-https://github.com/EspoTek/Labrador/tree/master/Desktop_Interface/bin/firmware  
-Download the latest version ending in `_02.hex` (at the time of writing, `labrafirm_0006_02.hex`)
+https://github.com/EspoTek/Labrador/tree/master/Desktop_Interface/resources/firmware  
+Download the latest version ending in `_02.hex` (at the time of writing, `labrafirm_0007_02.hex`)
 
 Then run the following two commands:  
 `dfu-programmer atxmega32a4u erase --force`  
@@ -117,8 +117,8 @@ Most common Linux distributions should provide a `dfu-programmer` package.  For 
 `sudo apt install dfu-programmer`  
 
 The firmware file can be downloaded from this page here:  
-https://github.com/EspoTek/Labrador/tree/master/Desktop_Interface/bin/firmware  
-Download the latest version ending in `_02.hex` (at the time of writing, `labrafirm_0006_02.hex`)
+https://github.com/EspoTek/Labrador/tree/master/Desktop_Interface/resources/firmware  
+Download the latest version ending in `_02.hex` (at the time of writing, `labrafirm_0007_02.hex`)
 
 Then run the following two commands:  
 `dfu-programmer atxmega32a4u erase --force`  
