@@ -71,6 +71,8 @@ Some Mac OSX users have reported driver-related issues that prevent the Software
 
 After resetting your computer, it should work.
 
+On Mac OSX or Linux, it may also be necessary to download ``dfu-programmer``.  Instructions for doing so are given in the [Manual firmware recovery](#manual-firmware-recovery) section.
+
 ### All other problems.
 
 If you’re having any other issues with your board, we are happy to help.
