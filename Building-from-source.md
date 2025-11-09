@@ -88,7 +88,6 @@ Steps to make the Makefile functional are as follows:
     </ul>
  
 <li> In line 10 of the Makefile, set <code>AVRDIR</code> to whatever <code>$PREFIX</code> was set to for the build process. </li>
-<li> Move the Makefile to /Labrador/AVR_CODE/USB_BULK_TEST </li>
 <li> navigate to /Labrador/AVR_CODE/USB_BULK_TEST on the command line, type <code>make all</code>, and hit enter, which will probably produce errors that can be resolved by making the following changes in USB_BULK_TEST/src: </li>
    <ul>
       <li> add
