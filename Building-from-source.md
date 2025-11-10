@@ -56,13 +56,13 @@ sudo dpkg -i espotek-labrador_<version>_<arch>.deb
 The `DEB_BUILD_OPTIONS=nostrip` part is optional; it leaves the symbols in case you need them for debugging, and skips creating a separate debug-symbols package.  The `-j1` part is also optional; it may be needed on Raspberry Pi or other resource-limited computers to build using only a single CPU core.
 
 # Building the firmware
-It is possible to compile custom versions of the firmware without downloading and configuring Atmel Studio.  This is especially relevant to Mac and Linux users because Atmel Studio only runs on Windows.  The Makefile in /Labrador/AVR_CODE/USB_BULK_TEST was generated from the .cproj file by calling [this script](https://github.com/noctarius/as2make/) as 
+It is possible to compile custom versions of the firmware without downloading and configuring Atmel Studio.  This is especially relevant to Mac and Linux users because Atmel Studio only runs on Windows.  The Makefile included in [this PR](https://github.com/espotek-org/Labrador/pull/369) was generated from the .cproj file by calling [this script](https://github.com/noctarius/as2make/) as 
 
 ``` ./as2make --output-name=labrafirm_new --toolchain=$PREFIX --toolchain-prefix=avr- --dfp-sdk=$XMEGAA_DFP --project=./USB_BULK_TEST.cproj ```
 
 where `$XMEGAA_DFP` points to a file downloaded from http://packs.download.atmel.com/ that is only required for the Makefile generation, not to run the Makefile.  Also, `$PREFIX` is the location of the GNU AVR Tools mentioned below.
 
-The only notable difference in the Makefile included in this repo relative to that produced by as2make is `-funsigned-char` -> `-fsigned-char`
+The only notable difference in the Makefile included in this repo relative to that produced by as2make is `-funsigned-char` -> `-fsigned-char`.  Without this edit, the firmware can compile, but doesn't function properly (see [#245](https://github.com/espotek-org/Labrador/issues/245)).
 
 Steps to make the Makefile functional are as follows:
 <ul>
