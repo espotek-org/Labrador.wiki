@@ -56,7 +56,9 @@ sudo dpkg -i espotek-labrador_<version>_<arch>.deb
 The `DEB_BUILD_OPTIONS=nostrip` part is optional; it leaves the symbols in case you need them for debugging, and skips creating a separate debug-symbols package.  The `-j1` part is also optional; it may be needed on Raspberry Pi or other resource-limited computers to build using only a single CPU core.
 
 # Building the firmware
-It is possible to compile custom versions of the firmware without downloading and configuring Atmel Studio.  This is especially relevant to Mac and Linux users because Atmel Studio only runs on Windows.  The Makefile included in [this PR](https://github.com/espotek-org/Labrador/pull/369) was generated from the .cproj file by calling [this script](https://github.com/noctarius/as2make/) as 
+It is possible to compile custom versions of the firmware and flash them to your Labrador.  Windows users may be able to do this using Atmel Studio and the .cproj file in /Labrador/AVR_CODE/USB_BULK_TEST.  However, this option is not available to Mac and Linux users, so an alternative Makefile-based firmware compilation method is described below.
+
+The Makefile in /Labrador/AVR_CODE/USB_BULK_TEST was generated from the .cproj file in that directory by calling [this script](https://github.com/noctarius/as2make/) as 
 
 ``` ./as2make --output-name=labrafirm_new --toolchain=$PREFIX --toolchain-prefix=avr- --dfp-sdk=$XMEGAA_DFP --project=./USB_BULK_TEST.cproj ```
 
@@ -77,7 +79,7 @@ Steps to make the Makefile functional are as follows:
           <ul>
   		<li> most recent version known to work for this project: gcc-15.2.0.tar.gz from <a href=https://mirrorservice.org/sites/sourceware.org/pub/gcc/releases/>here</a> </li>
 		<ul>
-			<li> on mac, updates to the Xcode command line tools may compel use of a more recent version in the future.  Hopefully, more recent gcc versions will not require too many small edits to the firmware source code (see below). </li>
+			<li> on mac, updates to the Xcode command line tools may compel use of a more recent version in the future. </li>
 		</ul>
 	    </ul>
      <li> avr-libc
@@ -88,7 +90,7 @@ Steps to make the Makefile functional are as follows:
     </ul>
  
 <li> In line 11 of the Makefile, set <code>AVRDIR</code> to whatever <code>$PREFIX</code> was set to for the build process. </li>
-<li> navigate to /Labrador/AVR_CODE/USB_BULK_TEST on the command line, type <code>make all</code>, and hit enter, which will probably produce errors that can be resolved by making the following changes in USB_BULK_TEST/src: </li>
+<li> navigate to /Labrador/AVR_CODE/USB_BULK_TEST on the command line, type <code>make all</code>, and hit enter, which on mac will probably produce errors that can be resolved by making the following changes in USB_BULK_TEST/src: </li>
    <ul>
       <li> add
 <pre><code>volatile unsigned char cali_value_positive_gradient;
@@ -105,12 +107,10 @@ extern volatile unsigned char cali_value_negative_gradient;</code></pre>
 		<li> line 1105 -> <code> udd_set_setup_payload((uint8_t *) &uds, udd_g_ctrlreq.req.wLength); </code> </li>
 		<li> line 1215 -> <code> udd_set_setup_payload((uint8_t *) &firmver, udd_g_ctrlreq.req.wLength); </code> </li>
 			<ul>
-				<li> these changes were motivated by compiler errors, the fact that similar casts to <code>(uint8_t *)</code> are made elsewhere in udc.c, and the fact that previous gcc versions didn't produce compiler errors and presumably implicitly casted the pointers to <code>(uint8_t *)</code> </li>
+				<li> these changes were motivated by compiler errors, the fact that similar casts to <code>(uint8_t *)</code> are made elsewhere in udc.c, and the fact that gcc on some platforms (e.g., Ubuntu 24.04) doesn't produce compiler errors for these lines and presumably implicitly casts the pointers to <code>(uint8_t *)</code> </li>
 			</ul>
 	</ul>
 </ul>
-
-If different versions of binutils, gcc, or avr-libc are used from those noted above, it's possible that additional compiler errors will crop up, hopefully with similarly simple fixes.
 
 Lastly, on any platform besides Windows, the line defining <code>SINGLE_ENDPOINT_INTERFACE</code> should be uncommented in globals.h <a href=https://github.com/espotek-org/Labrador/issues/260>(#260)</a>
 
