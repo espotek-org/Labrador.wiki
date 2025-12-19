@@ -12,10 +12,10 @@ You're probably aware of what Labrador is by now, but just in case...  It's a ne
 
 [The board can be purchased at the EspoTek website](http://espotek.com/labrador)
 
-[The software can be downloaded from GitHub Releases](https://github.com/espotek/labrador/releases). (Note that on the Raspberry Pi 4 you need to be running [VL805 firmware release 0138a1](https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=273027) or later for the Labrador Board to work on the USB-A ports.)
+[The software can be downloaded from GitHub Releases](https://github.com/espotek-org/Labrador/releases). (Note that on the Raspberry Pi 4 you need to be running [VL805 firmware release 0138a1](https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=273027) or later for the Labrador Board to work on the USB-A ports.)
 
 <!-- This is a comment and will not be displayed in the rendered output -->
-<!--  Commented becasue Play Store requirements are currently not met! -->
+<!--  Commented because Play Store requirements are currently not met! -->
 <!--  [The Android software can be downloaded from the Google Play store](https://play.google.com/store/apps/details?id=org.qtproject.example.Labrador&hl=en) -->
 
 If you’re familiar with electronics lab equipment, you can also skip most of the "Using the Interface" section, but I do recommend reading the section on “buffers” and everything in bold!
