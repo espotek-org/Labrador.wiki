@@ -92,9 +92,9 @@ To build a version of the macOS app that can be debugged using, e.g., `lldb`, fi
 Then, run the same commands as stated above with the substitution ~~`qmake Labrador.pro`~~->`qmake -config debug Labrador.pro`.
 
 # Building the firmware
-It is possible to compile custom versions of the firmware and flash them to your Labrador.  Windows users may be able to do this using Atmel Studio and the .cproj file in /Labrador/AVR_CODE/USB_BULK_TEST.  However, this option is not available to Mac and Linux users, so an alternative Makefile-based firmware compilation method is described below.
+It is possible to compile custom versions of the firmware and flash them to your Labrador.  Windows users may be able to do this using Atmel Studio and the .cproj file in /Labrador/AVR_Code/USB_BULK_TEST.  However, this option is not available to Mac and Linux users, so an alternative Makefile-based firmware compilation method is described below.
 
-The Makefile in /Labrador/AVR_CODE/USB_BULK_TEST was generated from the .cproj file in that directory by calling [this script](https://github.com/noctarius/as2make/) as 
+The Makefile in /Labrador/AVR_Code/USB_BULK_TEST was generated from the .cproj file in that directory by calling [this script](https://github.com/noctarius/as2make/) as 
 
 ``` ./as2make --output-name=labrafirm_new --toolchain=$PREFIX --toolchain-prefix=avr- --dfp-sdk=$XMEGAA_DFP --project=./USB_BULK_TEST.cproj ```
 
@@ -126,7 +126,7 @@ Steps to make the Makefile functional are as follows:
     </ul>
  
 <li> In line 11 of the Makefile, set <code>AVRDIR</code> to whatever <code>$PREFIX</code> was set to for the build process. </li>
-<li> navigate to /Labrador/AVR_CODE/USB_BULK_TEST on the command line, type <code>make all</code>, and hit enter, which on mac will probably produce errors that can be resolved by making the following changes in USB_BULK_TEST/src: </li>
+<li> navigate to /Labrador/AVR_Code/USB_BULK_TEST on the command line, type <code>make all</code>, and hit enter, which on mac will probably produce errors that can be resolved by making the following changes in USB_BULK_TEST/src: </li>
    <ul>
       <li> add
 <pre><code>volatile unsigned char cali_value_positive_gradient;
