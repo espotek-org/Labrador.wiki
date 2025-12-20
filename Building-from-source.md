@@ -54,6 +54,42 @@ sudo dpkg -i espotek-labrador_<version>_<arch>.deb
 ```
 
 The `DEB_BUILD_OPTIONS=nostrip` part is optional; it leaves the symbols in case you need them for debugging, and skips creating a separate debug-symbols package.  The `-j1` part is also optional; it may be needed on Raspberry Pi or other resource-limited computers to build using only a single CPU core.
+## Building on macOS
+Most of the commands in this section are sourced from the [workflow file for macOS](https://github.com/espotek-org/Labrador/blob/master/.github/workflows/mac.yml) with minor edits.
+For reference, Github runs this workflow file to generate the macOS package on the [releases page](https://github.com/espotek-org/Labrador/releases).
+
+First, run the following homebrew command to install prerequisite packages:
+```
+brew install fftw libomp qt@5 libusb eigen
+```
+Then, navigate to the `Desktop_Interface` directory of this repo, open `Labrador.pro` with a text editor, remove the following line from the `MAC OSX BUILD ONLY` section
+```
+INCLUDEPATH += $$system(brew --prefix)/include
+```
+and replace it with
+```
+INCLUDEPATH += $$system(echo "$(brew info fftw | grep -oE '^/usr/\S+')")/include
+INCLUDEPATH += $$system(echo "$(brew info libomp | grep -oE '^/usr/\S+')")/include
+```
+These two lines point the compiler to `fftw` and `libomp` header files.  This is necessary for `fftw` because, for unknown reasons, the compiler isn't able to find these files in `$$system(brew --prefix)/include` even if they are in it.  This is necessary for `libomp` because it is a "keg-only" homebrew package, meaning it isn't automatically copied into directories (such as `$$system(brew --prefix)/include`) that are widely-visible to programs running on the computer.  Lastly, the removal of `$$system(brew --prefix)/include` from `INCLUDEPATH` ensures that the compiler doesn't find any files in it that are incompatible with the build.
+
+Next, still in the `Desktop_Interface` directory, run 
+```
+"$(brew info qt@5 | grep -oE '^/usr/\S+')"/bin/qmake Labrador.pro
+make
+```
+The first command is essentially `qmake Labrador.pro` with the assurance that the invoked `qmake` comes from version 5 of Qt.
+The `make` command will take a minute or so and build the app in a subdirectory, `Labrador.app`, of `Desktop_Interface`.
+After `make` finishes, navigate to `Labrador.app/Contents/MacOS/` and run
+```
+cp ../../../build_mac/libdfuprog/lib/libdfuprog-0.9.dylib . 
+```
+(note the period at the end!), which copies a library that the app depends on into a location where the app can find it.
+Finally, from within `Labrador.app/Contents/MacOS/`, run `./Labrador` to start the app.
+
+### Debug version
+To build a version of the macOS app that can be debugged using, e.g., `lldb`, first clean the build if necessary by running `make clean` and `make distclean` from within the `Desktop_Interface` directory.
+Then, run the same commands as stated above with the substitution ~~`qmake Labrador.pro`~~->`qmake -config debug Labrador.pro`.
 
 # Building the firmware
 It is possible to compile custom versions of the firmware and flash them to your Labrador.  Windows users may be able to do this using Atmel Studio and the .cproj file in /Labrador/AVR_CODE/USB_BULK_TEST.  However, this option is not available to Mac and Linux users, so an alternative Makefile-based firmware compilation method is described below.
