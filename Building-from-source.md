@@ -106,7 +106,7 @@ Steps to make the Makefile functional are as follows:
 <ul>
 <li> download and build the GNU AVR Tools listed below by following the instructions <a href=https://avrdudes.github.io/avr-libc/avr-libc-user-manual/install_tools.html>here</a>:  </li>
    <ul>
-      <li> binutils : https://www.gnu.org/software/binutils/ </li>
+      <li> binutils
         <ul>
 	   <li> most recent version known to work for this project: binutils-2.45.tar.bz2 from <a href=https://sourceware.org/pub/binutils/releases/>here</a> </li>
            <li> On mac, installation may fail if the build script finds the apple-supplied version of gcc.  The homebrew version allows the build to work.   If necessary, download it <a href="https://formulae.brew.sh/formula/gcc">here</a> and point the build script to it by setting the <code>CC</code> environment variable appropriately, e.g., via <code>export CC=/usr/local/opt/gcc@12/bin/gcc-12</code> or a similar command. </li>
