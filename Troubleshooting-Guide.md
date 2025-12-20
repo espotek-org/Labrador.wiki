@@ -95,7 +95,7 @@ Before you run it, all you need to do is open up the Command Prompt and type in:
 `cd "C:\Program Files\EspoTek\Labrador\firmware"`  
 Then, run the following two commands to re-flash your device:  
 `dfu-programmer atxmega32a4u erase --force`  
-`dfu-programmer atxmega32a4u flash labrafirm_0008_01.hex`
+`dfu-programmer atxmega32a4u flash labrafirm_0007_01.hex`
 
 #### macOS
 
@@ -107,7 +107,7 @@ Then, you can install `dfu-programmer` from homebrew with the command:
 
 The firmware file can be downloaded from this page here:  
 https://github.com/EspoTek/Labrador/tree/master/Desktop_Interface/resources/firmware  
-Download the latest version ending in `_02.hex` (at the time of writing, `labrafirm_0008_02.hex`)
+Download the latest version ending in `_02.hex` (at the time of writing, `labrafirm_0007_02.hex`)
 
 Then run the following two commands:  
 `dfu-programmer atxmega32a4u erase --force`  
