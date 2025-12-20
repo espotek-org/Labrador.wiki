@@ -89,7 +89,7 @@ Finally, from within `Labrador.app/Contents/MacOS/`, run `./Labrador` to start t
 
 ### Debug version
 To build a version of the macOS app that can be debugged using, e.g., `lldb`, first clean the build if necessary by running `make clean` and `make distclean` from within the `Desktop_Interface` directory.
-Then, run the same commands as stated above with the substitution ~~`qmake Labrador.pro`~~->`qmake -config debug Labrador.pro`.
+Then, run the same commands as stated above with the substitution ~~`.../bin/qmake Labrador.pro`~~->`.../bin/qmake -config debug Labrador.pro`.
 
 # Building the firmware
 It is possible to compile custom versions of the firmware and flash them to your Labrador.  Windows users may be able to do this using Atmel Studio and the .cproj file in /Labrador/AVR_Code/USB_BULK_TEST.  However, this option is not available to Mac and Linux users, so an alternative Makefile-based firmware compilation method is described below.
