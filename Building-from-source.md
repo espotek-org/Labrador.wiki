@@ -68,8 +68,8 @@ INCLUDEPATH += $$system(brew --prefix)/include
 ```
 and replace it with
 ```
-INCLUDEPATH += $$system(echo "$(brew info fftw | grep -oE '^/usr/\S+')")/include
-INCLUDEPATH += $$system(echo "$(brew info libomp | grep -oE '^/usr/\S+')")/include
+INCLUDEPATH += $$system($(brew info fftw | grep -oE '^/usr/\S+'))/include
+INCLUDEPATH += $$system($(brew info libomp | grep -oE '^/usr/\S+'))/include
 ```
 These two lines point the compiler to `fftw` and `libomp` header files.  This is necessary for `fftw` because, for unknown reasons, the compiler isn't able to find these files in `$$system(brew --prefix)/include` even if they are in it.  This is necessary for `libomp` because it is a "keg-only" homebrew package, meaning it isn't automatically copied into directories (such as `$$system(brew --prefix)/include`) that are widely-visible to programs running on the computer.  Lastly, the removal of `$$system(brew --prefix)/include` from `INCLUDEPATH` ensures that the compiler doesn't find any files in it that are incompatible with the build.
 
