@@ -148,6 +148,6 @@ extern volatile unsigned char cali_value_negative_gradient;</code></pre>
 	</ul>
 </ul>
 
-Lastly, on any platform besides Windows, the line defining <code>SINGLE_ENDPOINT_INTERFACE</code> should be uncommented in globals.h <a href=https://github.com/espotek-org/Labrador/issues/260>(#260)</a>
+Lastly, on any platform besides Windows, the line defining <code>SINGLE_ENDPOINT_INTERFACE</code> should be uncommented in globals.h <a href=https://github.com/espotek-org/Labrador/issues/260>(#260)</a>.  Referring to the variant identifiers <code>_0{1,2}.hex</code> in <a href=https://github.com/espotek-org/Labrador/tree/master/Desktop_Interface/resources/firmware>the firmware releases</a>, if this line is commented out, the build produces an <code>01</code> variant, and otherwise the build produces an <code>02</code> variant.
 
 The newly compiled firmware version labrafirm_new.hex can be flashed to the device as described in https://github.com/espotek-org/Labrador/wiki/Troubleshooting-Guide#manual-firmware-recovery
