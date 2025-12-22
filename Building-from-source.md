@@ -92,7 +92,7 @@ To build a version of the macOS app that can be debugged using, e.g., `lldb`, fi
 Then, run the same commands as stated above with the substitution ~~`.../bin/qmake Labrador.pro`~~->`.../bin/qmake -config debug Labrador.pro`.
 
 # Building the firmware
-It is possible to compile custom versions of the firmware and flash them to your Labrador.  Windows users may be able to do this using Atmel Studio and the .cproj file in /Labrador/AVR_Code/USB_BULK_TEST.  However, this option is not available to Mac and Linux users, so an alternative Makefile-based firmware compilation method is described below.
+It is possible to compile custom versions of the firmware and flash them to your Labrador.  Windows users may be able to do this using Atmel Studio and the .atsln in /Labrador/AVR_Code/.  However, this option is not available to Mac and Linux users, so an alternative Makefile-based firmware compilation method is described below.
 
 The Makefile in /Labrador/AVR_Code/USB_BULK_TEST was generated from the .cproj file in that directory by calling [this script](https://github.com/noctarius/as2make/) as 
 
