@@ -94,15 +94,7 @@ Then, run the same commands as stated above with the substitution ~~`.../bin/qma
 # Building the firmware
 It is possible to compile custom versions of the firmware and flash them to your Labrador.  Windows users may be able to do this using Atmel Studio and the .atsln in /Labrador/AVR_Code/.  However, this option is not available to Mac and Linux users, so an alternative Makefile-based firmware compilation method is described below.
 
-The Makefile in /Labrador/AVR_Code/USB_BULK_TEST was generated from the .cproj file in that directory by calling [this script](https://github.com/noctarius/as2make/) as 
-
-``` ./as2make --output-name=labrafirm_new --toolchain=$PREFIX --toolchain-prefix=avr- --dfp-sdk=$XMEGAA_DFP --project=./USB_BULK_TEST.cproj ```
-
-where `$XMEGAA_DFP` points to a file downloaded from http://packs.download.atmel.com/ that is only required for the Makefile generation, not to run the Makefile.  Also, `$PREFIX` is the location of the GNU AVR Tools mentioned below.
-
-The only notable difference in the Makefile included in this repo relative to that produced by as2make is `-funsigned-char` -> `-fsigned-char`.  Without this edit, the firmware can compile, but doesn't function properly (see [#245](https://github.com/espotek-org/Labrador/issues/245)).
-
-Steps to make the Makefile functional are as follows:
+The Makefile in /Labrador/AVR_Code/USB_BULK_TEST was generated from the .cproj file in that directory with the help of [as2make](https://github.com/noctarius/as2make/).  Steps to make the Makefile functional are as follows:
 <ul>
 <li> download and build the GNU AVR Tools listed below by following the instructions <a href=https://avrdudes.github.io/avr-libc/avr-libc-user-manual/install_tools.html>here</a>:  </li>
    <ul>
@@ -125,8 +117,8 @@ Steps to make the Makefile functional are as follows:
 	</ul>
     </ul>
  
-<li> In line 11 of the Makefile, set <code>AVRDIR</code> to whatever <code>$PREFIX</code> was set to for the build process. </li>
-<li> navigate to /Labrador/AVR_Code/USB_BULK_TEST on the command line, type <code>make all</code>, and hit enter, which on mac will probably produce errors that can be resolved by making the following changes in USB_BULK_TEST/src: </li>
+<li> In line 35 of the Makefile, set <code>AVRDIR</code> to whatever <code>$PREFIX</code> was set to for the build process. </li>
+<li> navigate to /Labrador/AVR_Code/USB_BULK_TEST on the command line, type <code>make 0x01</code> or <code>make 0x02</code>, and hit enter.  Some details on the distinction between the 0x01 and 0x02 variants of the firmware are given in the Makefile header.  On mac, these <code>make</code> commands will probably produce errors that can be resolved by making the following changes in USB_BULK_TEST/src: </li>
    <ul>
       <li> add
 <pre><code>volatile unsigned char cali_value_positive_gradient;
@@ -147,7 +139,5 @@ extern volatile unsigned char cali_value_negative_gradient;</code></pre>
 			</ul>
 	</ul>
 </ul>
-
-Lastly, on any platform besides Windows, the line defining <code>SINGLE_ENDPOINT_INTERFACE</code> should be uncommented in globals.h <a href=https://github.com/espotek-org/Labrador/issues/260>(#260)</a>.  Referring to the variant identifiers <code>_0{1,2}.hex</code> in <a href=https://github.com/espotek-org/Labrador/tree/master/Desktop_Interface/resources/firmware>the firmware releases</a>, if this line is commented out, the build produces an <code>01</code> variant, and otherwise the build produces an <code>02</code> variant.
 
 The newly compiled firmware version labrafirm_new.hex can be flashed to the device as described in https://github.com/espotek-org/Labrador/wiki/Troubleshooting-Guide#manual-firmware-recovery
