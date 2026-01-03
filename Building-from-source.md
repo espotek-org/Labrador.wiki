@@ -118,7 +118,7 @@ The Makefile in /Labrador/AVR_Code/USB_BULK_TEST was generated from the .cproj f
     </ul>
  
 <li> In line 35 of the Makefile, set <code>AVRDIR</code> to whatever <code>$PREFIX</code> was set to for the build process. </li>
-<li> navigate to /Labrador/AVR_Code/USB_BULK_TEST on the command line, type <code>make 0x01</code> or <code>make 0x02</code>, and hit enter.  Some details on the distinction between the 0x01 and 0x02 variants of the firmware are given in the Makefile header.  On mac, these <code>make</code> commands will probably produce errors that can be resolved by making the following changes in USB_BULK_TEST/src: </li>
+<li> navigate to /Labrador/AVR_Code/USB_BULK_TEST on the command line, type <code>make 0x01</code> or <code>make 0x02</code>, and hit enter.  The distinction between the 0x01 and 0x02 variants of the firmware is described in the Makefile header.  On mac, these <code>make</code> commands will probably produce errors that can be resolved by making the following changes in USB_BULK_TEST/src: </li>
    <ul>
       <li> add
 <pre><code>volatile unsigned char cali_value_positive_gradient;
@@ -140,4 +140,4 @@ extern volatile unsigned char cali_value_negative_gradient;</code></pre>
 	</ul>
 </ul>
 
-The newly compiled firmware version labrafirm_new.hex can be flashed to the device as described in https://github.com/espotek-org/Labrador/wiki/Troubleshooting-Guide#manual-firmware-recovery
+The newly compiled firmware labrafirm_0x01.hex or labrafirm_0x02.hex can be flashed to the device as described in https://github.com/espotek-org/Labrador/wiki/Troubleshooting-Guide#manual-firmware-recovery
