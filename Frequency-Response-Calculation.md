@@ -55,7 +55,7 @@ _Phase (degree)_ = -0.628 * 180.0/π = -36
 
 ## Special note
 
-Since the frequency response calculation relies on least square regression, it is imperative the residual errors are within bound. If that is not the case, the re-constructed waveform is not representative of the captured waveform and we simply discard it from the frequency response plot.
+Since the frequency response calculation relies on least square regression, it is imperative the residual errors are within bound.  If that is not the case, the re-constructed waveform is not representative of the captured waveform.  Fits are conducted on successive segments of the waveform as it is read in.  If the residual errors are not within bound for a given segment, the fit result is simply discarded.  The "Status" indicator in the lower-left of the display shows a red X when the most recent fit was unsuccessful.
 
 It is also possible the residual error gets very large due to a lower input voltage. Thus increasing the input voltage will increase the response voltage and might help to plot the response over a wide frequency range. (Watch-out the input voltage from exceeding the _power supply unit (PSU)_, else the input gets clipped)
 
