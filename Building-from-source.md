@@ -128,7 +128,7 @@ volatile unsigned char cali_value_negative_gradient;</code></pre>
 <pre><code>extern volatile unsigned char cali_value_positive_gradient;
 extern volatile unsigned char cali_value_negative_gradient;</code></pre>
 </li>
-<li> comment-out <code>udd_ctrl_request_t udd_g_ctrlreq;</code> on line 168 of main.c </li>
+<li>  prepend <code>extern</code> to the declaration, <code>udd_ctrl_request_t udd_g_ctrlreq;</code>, on line 249 of /ASF/xmega/drivers/usb/usb_device.c </li>
 <li> prepend "void" to the definition of <code>tiny_calibration_first_sof</code> in src/tiny_calibration.c </li>
 <li> make the following casting edits in src/ASF/common/services/usb/udc/udc.c </li>
 	<ul>
