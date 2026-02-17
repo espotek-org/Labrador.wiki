@@ -118,26 +118,4 @@ The Makefile in /Labrador/AVR_Code/USB_BULK_TEST was generated from the .cproj f
     </ul>
  
 <li> In line 35 of the Makefile, set <code>AVRDIR</code> to whatever <code>$PREFIX</code> was set to for the build process. </li>
-<li> navigate to /Labrador/AVR_Code/USB_BULK_TEST on the command line, type <code>make 0x01</code> or <code>make 0x02</code>, and hit enter.  The distinction between the 0x01 and 0x02 variants of the firmware is described in the Makefile header.  On mac, these <code>make</code> commands will probably produce errors that can be resolved by making the following changes in USB_BULK_TEST/src: </li>
-   <ul>
-      <li> add
-<pre><code>volatile unsigned char cali_value_positive_gradient;
-volatile unsigned char cali_value_negative_gradient;</code></pre>
-       to the top of tiny_calibration.c </li>
-   <li> prepend <code>extern</code> to the declarations of these variables in tiny_calibration.h, as in
-<pre><code>extern volatile unsigned char cali_value_positive_gradient;
-extern volatile unsigned char cali_value_negative_gradient;</code></pre>
-</li>
-<li>  prepend <code>extern</code> to the declaration, <code>udd_ctrl_request_t udd_g_ctrlreq;</code>, on line 249 of /ASF/xmega/drivers/usb/usb_device.c </li>
-<li> prepend "void" to the definition of <code>tiny_calibration_first_sof</code> in src/tiny_calibration.c </li>
-<li> make the following casting edits in src/ASF/common/services/usb/udc/udc.c </li>
-	<ul>
-		<li> line 1105 -> <code> udd_set_setup_payload((uint8_t *) &uds, udd_g_ctrlreq.req.wLength); </code> </li>
-		<li> line 1215 -> <code> udd_set_setup_payload((uint8_t *) &firmver, udd_g_ctrlreq.req.wLength); </code> </li>
-			<ul>
-				<li> these changes were motivated by compiler errors, the fact that similar casts to <code>(uint8_t *)</code> are made elsewhere in udc.c, and the fact that gcc on some platforms (e.g., Ubuntu 24.04) doesn't produce compiler errors for these lines and presumably implicitly casts the pointers to <code>(uint8_t *)</code> </li>
-			</ul>
-	</ul>
-</ul>
-
-The newly compiled firmware labrafirm_0x01.hex or labrafirm_0x02.hex can be flashed to the device as described in https://github.com/espotek-org/Labrador/wiki/Troubleshooting-Guide#manual-firmware-recovery
+<li> navigate to /Labrador/AVR_Code/USB_BULK_TEST on the command line, type <code>make 0x01</code> or <code>make 0x02</code>, and hit enter.  The distinction between the 0x01 and 0x02 variants of the firmware is described in the Makefile header.  The newly compiled firmware labrafirm_0x01.hex or labrafirm_0x02.hex can be flashed to the device as described in https://github.com/espotek-org/Labrador/wiki/Troubleshooting-Guide#manual-firmware-recovery
