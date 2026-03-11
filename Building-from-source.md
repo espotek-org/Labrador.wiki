@@ -80,11 +80,6 @@ make
 ```
 The first command is essentially `qmake Labrador.pro` with the assurance that the invoked `qmake` comes from version 5 of Qt.
 The `make` command will take a minute or so and build the app in a subdirectory, `Labrador.app`, of `Desktop_Interface`.
-After `make` finishes, navigate to `Labrador.app/Contents/MacOS/` and run
-```
-cp ../../../build_mac/libdfuprog/lib/libdfuprog-0.9.dylib . 
-```
-(note the period at the end!), which copies a library that the app depends on into a location where the app can find it.
 Finally, from within `Labrador.app/Contents/MacOS/`, run `./Labrador` to start the app.
 
 ### Debug version
