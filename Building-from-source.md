@@ -17,11 +17,11 @@ sudo apt-get install libfftw3-dev
 sudo apt-get install libeigen3-dev
 cd ~
 git clone https://github.com/espotek-org/Labrador
+git submodule update --init --recursive
 cd ~/Labrador/Desktop_Interface
 QT_SELECT=qt5 qmake
 make
 sudo make install
-sudo ldconfig
 labrador
 ```
 
