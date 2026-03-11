@@ -15,10 +15,10 @@ sudo apt-get install qtbase5-dev-tools
 sudo apt-get install libusb-1.0-0-dev 
 sudo apt-get install libfftw3-dev
 sudo apt-get install libeigen3-dev
-cd ~
 git clone https://github.com/espotek-org/Labrador
+cd Labrador
 git submodule update --init --recursive
-cd ~/Labrador/Desktop_Interface
+cd Desktop_Interface
 QT_SELECT=qt5 qmake
 make
 sudo make install
