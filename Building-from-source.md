@@ -87,30 +87,19 @@ To build a version of the macOS app that can be debugged using, e.g., `lldb`, fi
 Then, run the same commands as stated above with the substitution ~~`.../bin/qmake Labrador.pro`~~->`.../bin/qmake -config debug Labrador.pro`.
 
 # Building the firmware
-It is possible to compile custom versions of the firmware and flash them to your Labrador.  Windows users may be able to do this using Atmel Studio and the .atsln in /Labrador/AVR_Code/.  However, this option is not available to Mac and Linux users, so an alternative Makefile-based firmware compilation method is described below.
+It is possible to compile custom versions of the firmware and flash them to your Labrador.  Windows users may be able to do this using Atmel Studio and the .atsln in `/Labrador/AVR_Code/`.  However, this option is not available to Mac and Linux users, so an alternative Makefile-based firmware compilation method is described below.
 
-The Makefile in /Labrador/AVR_Code/USB_BULK_TEST was generated from the .cproj file in that directory with the help of [as2make](https://github.com/noctarius/as2make/).  Steps to make the Makefile functional are as follows:
-<ul>
-<li> download and build the GNU AVR Tools listed below by following the instructions <a href=https://avrdudes.github.io/avr-libc/avr-libc-user-manual/install_tools.html>here</a>:  </li>
-   <ul>
-      <li> binutils
-        <ul>
-	   <li> most recent version known to work for this project: binutils-2.45.tar.bz2 from <a href=https://sourceware.org/pub/binutils/releases/>here</a> </li>
-           <li> On mac, installation may fail if the build script finds the apple-supplied version of gcc.  The homebrew version allows the build to work.   If necessary, download it <a href="https://formulae.brew.sh/formula/gcc">here</a> and point the build script to it by setting the <code>CC</code> environment variable appropriately, e.g., via <code>export CC=/usr/local/opt/gcc@12/bin/gcc-12</code> or a similar command. </li>
-        </ul>
-      <li> avr-gcc
-          <ul>
-  		<li> most recent version known to work for this project: gcc-15.2.0.tar.gz from <a href=https://mirrorservice.org/sites/sourceware.org/pub/gcc/releases/>here</a> </li>
-		<ul>
-			<li> on mac, updates to the Xcode command line tools may compel use of a more recent version in the future. </li>
-		</ul>
-	    </ul>
-     <li> avr-libc
-	<ul>
-		<li> If the environment variable <code>$CC</code> was set for the binutils build, it should be unset before the avr-libc build so that the new version of gcc in <code>$PREFIX/bin</code> is found </li> 
-		<li> most recent version known to work for this project: avr-libc-2.2.1.tar.bz2 asset from <a href=https://github.com/avrdudes/avr-libc/releases>here</a> </li>
-	</ul>
-    </ul>
- 
-<li> In line 35 of the Makefile, set <code>AVRDIR</code> to whatever <code>$PREFIX</code> was set to for the build process. </li>
-<li> navigate to /Labrador/AVR_Code/USB_BULK_TEST on the command line, type <code>make 0x01</code> or <code>make 0x02</code>, and hit enter.  The distinction between the 0x01 and 0x02 variants of the firmware is described in the Makefile header.  The newly compiled firmware labrafirm_0x01.hex or labrafirm_0x02.hex can be flashed to the device as described in https://github.com/espotek-org/Labrador/wiki/Troubleshooting-Guide#manual-firmware-recovery
+On Debian, install the `gcc-avr`, `binutils-avr`, and `avr-libc` packages.  Or download and build the GNU AVR Tools listed below by [following these instructions](https://avrdudes.github.io/avr-libc/avr-libc-user-manual/install_tools.html):
+* binutils
+  * Most recent version known to work for this project: [binutils-2.45.tar.bz2](https://sourceware.org/pub/binutils/releases/)
+  * On mac, installation may fail if the build script finds the apple-supplied version of gcc.  The homebrew version allows the build to work.   If necessary, [download it](https://formulae.brew.sh/formula/gcc) and point the build script to it by setting the `CC` environment variable appropriately, e.g. via `export CC=/usr/local/opt/gcc@12/bin/gcc-12` or a similar command.
+* avr-gcc
+  * Most recent version known to work for this project: [gcc-15.2.0.tar.gz](https://mirrorservice.org/sites/sourceware.org/pub/gcc/releases/)
+  * On mac, updates to the Xcode command line tools may compel use of a more recent version in the future.
+* avr-libc
+  * If the environment variable `$CC` was set for the binutils build, it should be unset before the avr-libc build so that the new version of gcc in `$PREFIX/bin` is found.
+  * Most recent version known to work for this project: [avr-libc-2.2.1.tar.bz2 asset](https://github.com/avrdudes/avr-libc/releases)
+
+All AVR utilities (`avr-gcc`, `avr-objcopy`, etc.) are expected to be in your `$PATH`.  If they are not, try prepending their location to the `CROSS_COMPILE` variable in the Makefile.
+
+Navigate to `/Labrador/AVR_Code/USB_BULK_TEST` on the command line, type `make 01` or `make 02`, and hit enter.  The distinction between the 01 and 02 variants of the firmware is described in the Makefile header.  The newly compiled firmware `labrafirm_0007_01.hex` or `labrafirm_0007_02.hex` can be flashed to the device as described in [Manual firmware recovery](https://github.com/espotek-org/Labrador/wiki/Troubleshooting-Guide#manual-firmware-recovery).
