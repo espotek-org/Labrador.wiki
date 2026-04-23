@@ -136,7 +136,8 @@ For resistance, you’ll want to aim for a reference resistor as close to the lo
 
 For capacitance, you’ll want to choose a reference resistor that gives you an RC time constant of about 1ms.
 
-## Shortcuts
+## Tips and Tricks
+### Shortcuts for the computer UI
 
 Some shortcuts may be different on Mac OS X.
 
@@ -220,3 +221,18 @@ Try pressing Command instead of Ctrl.
     <td>Alias of right arrow key</td>
   </tr>
 </table>
+
+### Gestures for the Android UI
+- Settings panel:
+  - tap on a tile header to collapse/expand the tile
+  - after collapsing a tile, tap on the 'x' button that appears to remove the tile completely
+  - tap on an empty space in the settings panel to open a tile-selector pop-up
+  - collapse the settings panel by clicking the button in the upper-left (profile) or bottom-right (landscape)
+  - long-press on a slider label to start manual input mode
+  - short-press on the signal generator frequency slider label to change the range of the slider (e.g., from 0 -> 100 Hz to 0-> 1000 Hz)
+- Plot:
+  - short-press or drag on an axis to plot reference lines for that axis
+    - double tap an axis to clear the reference lines (useful, e.g., if one of the lines is far outside the visible range so can't be easily dragged into place)
+  - long-press on an axis to enter manual entry mode for the axis's limits
+  - tap on a legend entry to deactivate the plotting of the line
+
