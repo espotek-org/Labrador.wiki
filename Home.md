@@ -232,7 +232,7 @@ Try pressing Command instead of Ctrl.
   - short-press on the signal generator frequency slider label to change the range of the slider (e.g., from 0 -> 100 Hz to 0-> 1000 Hz)
 - Plot:
   - short-press or drag on an axis to plot reference lines for that axis
-    - double tap an axis to clear the reference lines (useful, e.g., if one of the lines is far outside the visible range so can't be easily dragged into place)
-  - long-press on an axis to enter manual entry mode for the axis's limits
+    - double-tap an axis to clear the reference lines (useful, e.g., if one of the lines is far outside the visible range so can't be easily dragged into place)
+  - long-press on an axis to activate manual entry mode for the axis's limits
   - tap on a legend entry to deactivate the plotting of the line
 
