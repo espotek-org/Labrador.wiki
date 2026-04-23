@@ -227,7 +227,7 @@ Try pressing Command instead of Ctrl.
   - tap on a tile header to collapse/expand the tile
   - after collapsing a tile, tap on the 'x' button that appears to remove the tile completely
   - tap on an empty space in the settings panel to open a tile-selector pop-up
-  - collapse the settings panel by clicking the button in the upper-left (profile) or bottom-right (landscape)
+  - collapse the settings panel by clicking the button in the upper-left (profile) or bottom-left (landscape)
   - long-press on a slider label to start manual input mode
   - short-press on the signal generator frequency slider label to change the range of the slider (e.g., from 0 -> 100 Hz to 0-> 1000 Hz)
 - Plot:
