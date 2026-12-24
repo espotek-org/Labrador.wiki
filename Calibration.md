@@ -1,6 +1,6 @@
 Every Labrador board is slightly different, so its oscilloscope and power supply can read a little off until they are calibrated. Calibration takes a few minutes and needs only jumper wires.
 
-The steps below are for the current app. They follow Lief Koepsel's guide, [Installation and Calibration](https://www.wellys.com/posts/lab_installation_calibration/), which also has photos of the wiring and a video. The guide was written for the older app, so its screens look different.
+The steps below are for the current app. They follow Lief Koepsel's guide, [Installation and Calibration](https://www.wellys.com/posts/lab_installation_calibration/), which also has a video. The photos on this page are from that guide, used with the author's permission. The guide was written for the older app, so its screens look different.
 
 # What to expect from a calibrated board
 
@@ -30,11 +30,21 @@ It is easier to ground both channels at once if you prepare the wires first:
 1. Run a jumper wire from each oscilloscope channel (CH1 and CH2) to the same empty row of a breadboard.
 2. Add one more jumper wire to that row, and leave its other end free. This is the wire that will touch the USB shield.
 
+Use the DC pin of each channel. On both headers it is the pin nearest to the long header at the edge of the board:
+
+![A Labrador plugged into a breadboard, with labels on two pins: pin 1 of the outermost connector is oscilloscope channel 1 DC, and pin 1 of the inner connector is oscilloscope channel 2 DC](images/calibration-scope-pins.jpg)
+
+*Photo: Lief Koepsel. The two wires here end in the same breadboard row, as in step 1.*
+
 Then, in the calibration window:
 
 1. Press **Calibrate Oscilloscope**.
 2. **Step 1 of 2:** disconnect everything from CH1 and CH2 at the board, then press **Next**. The app measures the bias of each channel, which should be about 1.6 V.
 3. **Step 2 of 2:** plug the CH1 and CH2 wires back in, and hold the free jumper wire against the metal outer shield of the USB connector. Wait until both signals have dropped to about 0 V, then press **Next** and keep the wire still until the measurement ends.
+
+![A hand holding the free jumper wire against the metal shield of the USB connector, with the two oscilloscope wires joined to it on the breadboard](images/calibration-usb-shield.jpg)
+
+*Photo: Lief Koepsel*
 
 If the app says the values are out of range, check the wires and start again. Your previous calibration is kept until a new one succeeds.
 
@@ -44,6 +54,10 @@ If the app says the values are out of range, check the wires and start again. Yo
 2. Press **Calibrate PSU**, then **Next**, and leave the wires alone until it finishes.
 
 If the board is plugged into a breadboard, check which way round it is. The red **+** power pin has to go into the breadboard's positive rail, so use the end of the breadboard where the positive rail is on the inside.
+
+![One jumper wire from oscilloscope channel 1 to the power supply. Its other end can go to the positive power supply pin on the board, or to the breadboard's red rail on the inside](images/calibration-psu-wiring.jpg)
+
+*Photo: Lief Koepsel*
 
 # 3. Check the result
 
